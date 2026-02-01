@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Campus Cart</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #eaeaea;
+      padding: 10px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #333;
+    }
+
+    .controls {
+      margin-bottom: 15px;
+      text-align: center;
+    }
+
+    select {
+      padding: 5px;
+      margin: 5px;
+    }
+
+    #productList {
+      display: flex;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      width: 200px;
+      margin: 10px;
+      padding: 10px;
+      border: 1px solid #ccc;
+      text-align: center;
+    }
+
+    img {
+      width: 100%;
+    }
+
+    footer {
+      margin-top: 30px;
+      font-size: 12px;
+      text-align: center;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+
+<h1>Campus Cart</h1>
+<p style="text-align:center">Simple product list</p>
+
+<div class="controls">
+  Category:
+  <select id="categoryFilter">
+    <option value="all">All</option>
+    <option value="Electronics">Electronics</option>
+    <option value="Fashion">Fashion</option>
+    <option value="Books">Books</option>
+  </select>
+
+  Sort:
+  <select id="sortOption">
+    <option value="priceAsc">Low to High</option>
+    <option value="priceDesc">High to Low</option>
+    <option value="nameAsc">A-Z</option>
+    <option value="nameDesc">Z-A</option>
+  </select>
+</div>
+
+<div id="productList"></div>
+
+<footer>
+  Made by Himanshu
+</footer>
+
+<script>
+  const products = [
+    { name: "iPhone", price: 70000, rating: 4.5, category: "Electronics" },
+    { name: "Laptop", price: 50000, rating: 4.2, category: "Electronics" },
+    { name: "Headphones", price: 3000, rating: 4.0, category: "Electronics" },
+    { name: "T-Shirt", price: 800, rating: 3.8, category: "Fashion" },
+    { name: "Jeans", price: 1500, rating: 4.1, category: "Fashion" },
+    { name: "Harry Potter", price: 500, rating: 4.7, category: "Books" },
+    { name: "Atomic Habits", price: 600, rating: 4.8, category: "Books" },
+    { name: "Notebook", price: 100, rating: 4.0, category: "Books" }
+  ];
+
+  const productList = document.getElementById("productList");
+
+  function showProducts(list) {
+    productList.innerHTML = "";
+    for (let i = 0; i < list.length; i++) {
+      productList.innerHTML += `
+        <div class="card">
+          <img src="https://via.placeholder.com/150">
+          <h3>${list[i].name}</h3>
+          <p>Price: ${list[i].price}</p>
+          <p>${list[i].category}</p>
+        </div>
+      `;
+    }
+  }
+
+  function filterProducts() {
+    let newList = products;
+    let cat = document.getElementById("categoryFilter").value;
+    let sort = document.getElementById("sortOption").value;
+
+    if (cat != "all") {
+      newList = newList.filter(p => p.category == cat);
+    }
+
+    if (sort == "priceAsc") {
+      newList.sort((a,b) => a.price - b.price);
+    }
+    if (sort == "priceDesc") {
+      newList.sort((a,b) => b.price - a.price);
+    }
+    if (sort == "nameAsc") {
+      newList.sort((a,b) => a.name > b.name ? 1 : -1);
+    }
+    if (sort == "nameDesc") {
+      newList.sort((a,b) => a.name < b.name ? 1 : -1);
+    }
+
+    showProducts(newList);
+  }
+
+  document.getElementById("categoryFilter").addEventListener("change", filterProducts);
+  document.getElementById("sortOption").addEventListener("change", filterProducts);
+
+  showProducts(products);
+</script>
+
+</body>
+</html>
